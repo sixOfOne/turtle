@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: turtle-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: turtle-web
+  template:
+    metadata:
+      labels:
+        app: turtle-web
+    spec:
+      containers:
+      - name: turtle
+        image: YOUR_AWS_ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/turtle-app:latest 
+        ports:
+        - containerPort: 5000
+        env:
+        - name: AWS_REGION
+          value: "us-east-1"
+
